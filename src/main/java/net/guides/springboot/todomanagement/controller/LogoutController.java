@@ -16,6 +16,8 @@ public class LogoutController {
 	@RequestMapping(value = "/logout", method = RequestMethod.GET)
 	public String logout(HttpServletRequest request,
 			HttpServletResponse response) {
+        Objects.requireNonNull(response, "response cannot be null");
+        Objects.requireNonNull(request, "request cannot be null");
 		
 		Authentication authentication = SecurityContextHolder.getContext()
 				.getAuthentication();

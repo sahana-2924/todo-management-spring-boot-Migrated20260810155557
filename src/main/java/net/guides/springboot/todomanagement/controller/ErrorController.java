@@ -10,8 +10,9 @@ import org.springframework.web.servlet.ModelAndView;
 public class ErrorController {
 	
 	@ExceptionHandler(Exception.class)
-	public ModelAndView handleException
-		(HttpServletRequest request, Exception ex){
+	public ModelAndView handleException(HttpServletRequest request, Exception ex) {
+        Objects.requireNonNull(ex, "ex cannot be null");
+        Objects.requireNonNull(request, "request cannot be null");
 		ModelAndView mv = new ModelAndView();
 
 		mv.addObject("exception", ex.getLocalizedMessage());

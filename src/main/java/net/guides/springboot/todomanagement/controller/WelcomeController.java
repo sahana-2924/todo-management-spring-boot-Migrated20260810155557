@@ -12,6 +12,7 @@ public class WelcomeController {
 
 	@RequestMapping(value = "/", method = RequestMethod.GET)
 	public String showWelcomePage(ModelMap model) {
+        Objects.requireNonNull(model, "model cannot be null");
 		model.put("name", getLoggedinUserName());
 		return "welcome";
 	}

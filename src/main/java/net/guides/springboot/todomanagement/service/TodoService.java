@@ -28,11 +28,15 @@ public class TodoService implements ITodoService {
 
 	@Override
 	public void updateTodo(Todo todo) {
+        Objects.requireNonNull(todo, "todo cannot be null");
 		todoRepository.save(todo);
 	}
 
 	@Override
 	public void addTodo(String name, String desc, Date targetDate, boolean isDone) {
+        Objects.requireNonNull(targetDate, "targetDate cannot be null");
+        Objects.requireNonNull(desc, "desc cannot be null");
+        Objects.requireNonNull(name, "name cannot be null");
 		todoRepository.save(new Todo(name, desc, targetDate, isDone));
 	}
 
